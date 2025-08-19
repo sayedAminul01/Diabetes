@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diabetes-Friendly Breakfast Ideas | Diabetes Risk Predictor</title>
+  <meta name="description" content="Discover healthy and diabetes-friendly breakfast ideas. Learn what to eat in the morning to keep blood sugar stable and prevent diabetes.">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* Navigation Styles */
+.navbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 15px 0;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.nav-logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #2c5aa0;
+  text-decoration: none;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-menu li a {
+  text-decoration: none;
+  color: #2c5aa0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.active {
+  background: #2c5aa0;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* CTA Button */
+.nav-menu .cta-btn {
+  background: #f1c40f;
+  color: #2c3e50;
+  font-weight: bold;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+.nav-menu .cta-btn:hover {
+  background: #e67e22;
+  color: #fff;
+}
+
+/* Hamburger */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+.nav-toggle span {
+  width: 25px;
+  height: 3px;
+  background: #2c5aa0;
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    width: 200px;
+    padding: 1rem;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+  }
+  .nav-menu.active {
+    display: flex;
+  }
+  .nav-toggle {
+    display: flex;
+  }
+}
+
+    footer {
+      background: var(--footer-bg, #2c3e50);
+      color: #fff;
+      padding: 1.5rem 1rem;
+      margin-top: 3rem;
+      text-align: center;
+    }
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    footer .footer-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    footer .footer-links a:hover {
+      color: #f1c40f;
+    }
+    footer p {
+      font-size: 0.85rem;
+      margin: 0;
+    }
+    header-content, h1{
+        text-align: center;
+    }
+
+
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--background);
+      transition: background 0.3s, color 0.3s;
+    }
+    .blog-post {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    .blog-post h1, .blog-post h2, .blog-post h3 {
+      font-family: 'Merriweather', serif;
+      margin-top: 1.5rem;
+      margin-bottom: 0.8rem;
+      color: var(--heading);
+    }
+    .blog-post h1 {
+      font-size: 2rem;
+      text-align: center;
+    }
+    .blog-post h2 {
+      font-size: 1.5rem;
+    }
+    .blog-post h3 {
+      font-size: 1.2rem;
+    }
+    .blog-post p, .blog-post li {
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+    .blog-post ul {
+      padding-left: 1.2rem;
+    }
+    .blog-post img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin: 1.2rem 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+    .hero-author {
+      text-align: center;
+      font-size: 0.9rem;
+      color: gray;
+      margin-bottom: 1rem;
+    }
+    .tip-box {
+      background: var(--card);
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1.5rem 0;
+      border-left: 5px solid #3aafa9;
+    }
+    /* Theme variables */
+    :root {
+      --background: #ffffff;
+      --text: #222;
+      --heading: #222;
+      --card: #f9f9f9;
+    }
+    body.dark {
+      --background: #121212;
+      --text: #e0e0e0;
+      --heading: #ffffff;
+      --card: #1e1e1e;
+    }
+    @media (max-width: 768px) {
+      .blog-post {
+        padding: 1rem;
+      }
+      .blog-post h1 {
+        font-size: 1.6rem;
+      }
+      .blog-post h2 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="../../index.html" class="nav-logo">🩺 Diabetes Risk Predictor</a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="../../index.html" class="nav-link">Home</a></li>
+      <li><a href="../../diabeticPredictor/about.html" class="nav-link">About</a></li>
+      <li><a href="./../blog.html" class="nav-link active">Blog</a></li>
+      <li><a href="../../diabeticPredictor/contact.html" class="nav-link">Contact</a></li>
+      <!-- 🔥 Special CTA button -->
+      <li><a href="../../index.html" class="nav-link cta-btn">Use Risk Predictor</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</nav>
+
+<br>
+<br>
+
+  <main class="blog-post">
+    <h1>Diabetes-Friendly Breakfast Ideas</h1>
+    <p class="hero-author"><em>By Diabetes Risk Predictor Team • Updated February 2025</em></p>
+
+    <img src="../../images/image8.jpg" alt="Diabetes-Friendly Breakfast Plate">
+
+    <h2>Why Breakfast Matters for Diabetes Prevention</h2>
+    <p>
+      Breakfast is the most important meal of the day—especially if you are managing blood sugar or trying to prevent diabetes.  
+      Eating a balanced breakfast can help keep glucose levels steady, reduce cravings, and improve energy throughout the morning.
+    </p>
+
+    <h2>Best Diabetes-Friendly Breakfast Options</h2>
+
+    <h3>1. Oatmeal with Berries and Nuts</h3>
+    <p>
+      Steel-cut oats are high in fiber and low on the glycemic index.  
+      Adding blueberries, chia seeds, and almonds makes it a blood sugar-friendly powerhouse.
+    </p>
+
+    <h3>2. Whole Grain Toast with Avocado and Egg</h3>
+    <p>
+      Avocado provides healthy fats, while eggs add protein.  
+      Together, they create a satisfying, low-carb, high-nutrition breakfast.
+    </p>
+
+    <h3>3. Greek Yogurt with Seeds and Fresh Fruit</h3>
+    <p>
+      Unsweetened Greek yogurt is rich in protein.  
+      Top it with flaxseeds, sunflower seeds, and raspberries for extra fiber.
+    </p>
+
+    <h3>4. Vegetable Omelette</h3>
+    <p>
+      Eggs combined with spinach, bell peppers, and onions make a filling, low-carb meal.  
+      Pair with a slice of whole grain toast for balance.
+    </p>
+
+    <h3>5. Smoothie with Leafy Greens and Protein</h3>
+    <p>
+      Blend spinach, kale, protein powder, unsweetened almond milk, and a small piece of banana for a nutrient-rich, diabetes-safe smoothie.
+    </p>
+
+    <h3>6. Cottage Cheese with Fresh Fruit</h3>
+    <p>
+      Low-fat cottage cheese paired with strawberries or peaches offers protein and vitamins while keeping sugar in check.
+    </p>
+
+    <h2>🚫 Breakfast Foods to Avoid</h2>
+    <ul>
+      <li>Sugar-loaded cereals and instant flavored oats.</li>
+      <li>White bread and pastries (donuts, muffins).</li>
+      <li>Packed fruit juices and sodas.</li>
+      <li>Fried fast-food breakfasts.</li>
+    </ul>
+
+    <div class="tip-box">
+      ✅ <b>Pro Tip:</b> Always include <b>protein + fiber + healthy fats</b> in your breakfast.  
+      This combination keeps blood sugar stable and prevents mid-morning crashes.
+    </div>
+
+    <h2>🍽️ Sample 3-Day Diabetes-Friendly Breakfast Plan</h2>
+    <p><b>Day 1:</b> Oatmeal with chia seeds, blueberries, and almonds.</p>
+    <p><b>Day 2:</b> Avocado toast with poached egg and a side of spinach.</p>
+    <p><b>Day 3:</b> Vegetable omelette with whole-grain toast and cottage cheese.</p>
+
+    <h2>💡 Final Thoughts</h2>
+    <p>
+      A diabetes-friendly breakfast doesn’t have to be boring—it can be delicious and nutritious.  
+      Focus on whole foods, avoid refined sugars, and combine protein with fiber for the best results.  
+      Start your morning right and use our <a href="../../index.html"><b>Diabetes Risk Predictor Tool</b></a> to personalize your prevention plan.
+    </p>
+  </main>
+
+    <!-- 🌐 Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="../../index.html">Home</a>
+      <a href="../../diabeticPredictor/about.html">About</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../../diabeticPredictor/contact.html">Contact</a>
+      <a href="../../diabeticPredictor/privacy.html">Privacy Policy</a>
+      <a href="../../diabeticPredictor/terms.html">Terms</a>
+      <a href="../../diabeticPredictor/disclaimer.html">Disclaimer</a>
+    </div>
+    <p>&copy; 2025 Diabetes Risk Predictor. All rights reserved.</p>
+  </footer>
+
+  <script src="../../diabeticPredictor/navBar.js"></script>
+</body>
+</html>

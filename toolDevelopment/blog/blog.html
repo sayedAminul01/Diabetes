@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog Posts</title>
+  <link rel="stylesheet" href="blog.css">
+  <style>
+
+    /* Navigation Styles */
+.navbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 15px 0;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.nav-logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #2c5aa0;
+  text-decoration: none;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-menu li a {
+  text-decoration: none;
+  color: #2c5aa0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.active {
+  background: #2c5aa0;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* CTA Button */
+.nav-menu .cta-btn {
+  background: #f1c40f;
+  color: #2c3e50;
+  font-weight: bold;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+.nav-menu .cta-btn:hover {
+  background: #e67e22;
+  color: #fff;
+}
+
+/* Hamburger */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+.nav-toggle span {
+  width: 25px;
+  height: 3px;
+  background: #2c5aa0;
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    width: 200px;
+    padding: 1rem;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+  }
+  .nav-menu.active {
+    display: flex;
+  }
+  .nav-toggle {
+    display: flex;
+  }
+}
+
+    footer {
+      background: var(--footer-bg, #2c3e50);
+      color: #fff;
+      padding: 1.5rem 1rem;
+      margin-top: 3rem;
+      text-align: center;
+    }
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    footer .footer-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    footer .footer-links a:hover {
+      color: #f1c40f;
+    }
+    footer p {
+      font-size: 0.85rem;
+      margin: 0;
+    }
+    header-content, h1{
+        text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">🩺 Diabetes Risk Predictor</a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="../diabeticPredictor/index.html" class="nav-link">Home</a></li>
+      <li><a href="../diabeticPredictor/about.html" class="nav-link">About</a></li>
+      <li><a href="./blog.html" class="nav-link active">Blog</a></li>
+      <li><a href="../diabeticPredictor/contact.html" class="nav-link">Contact</a></li>
+      <!-- 🔥 Special CTA button -->
+      <li><a href="../index.html" class="nav-link cta-btn">Use Risk Predictor</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</nav>
+
+<br>
+<br>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <h1>Blog Posts</h1>
+        <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="search-section">
+    <div class="container">
+      <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search blog posts..." id="searchInput">
+        <button class="search-button" onclick="searchPosts()" aria-label="Search">🔍</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="loading" id="loading">Loading posts...</div>
+    <div class="blog-grid" id="blogGrid"></div>
+    <div class="no-results" id="noResults" style="display: none;">No blog posts found matching your search.</div>
+  </main>
+
+  <!-- 🌐 Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="../index.html">Home</a>
+      <a href="../diabeticPredictor/about.html">About</a>
+      <a href="../diabeticPredictor/contact.html">Contact</a>
+      <a href="../diabeticPredictor/privacy.html">Privacy Policy</a>
+      <a href="../diabeticPredictor/terms.html">Terms</a>
+      <a href="../diabeticPredictor/disclaimer.html">Disclaimer</a>
+    </div>
+    <p>&copy; 2025 Diabetes Risk Predictor. All rights reserved.</p>
+  </footer>
+
+  <script src="blog.js"></script>
+<script>
+  const navToggle = document.getElementById("navToggle");
+  const navMenu = document.getElementById("navMenu");
+
+  navToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+  });
+</script>
+
+</body>
+</html>

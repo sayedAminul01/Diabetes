@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQs | Diabetes Risk Predictor</title>
+  <meta name="description" content="Frequently Asked Questions about the Diabetes Risk Predictor tool. Learn how it works and how it helps in diabetes awareness and prevention.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<style>
+    /* FAQ Page */
+.faq-page {
+  max-width: 900px;
+  margin: auto;
+  padding: 2rem;
+}
+
+.hero{
+    text-align: center;
+}
+
+.faq-card {
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.faq-question {
+  width: 100%;
+  background: var(--card);
+  border: none;
+  padding: 1rem;
+  font-size: 1.1rem;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  transition: background 0.3s;
+}
+
+.faq-question:hover {
+  background: #3aafa9;
+  color: white;
+}
+
+.faq-answer {
+  display: none;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-top: 1px solid #ddd;
+}
+
+</style>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-logo" onclick="showPage('home')">🩺 Diabetes Risk Predictor</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="../index.html" onclick="showPage('home')" class="nav-link active">Home</a></li>
+                <li><a href="about.html" onclick="showPage('about')" class="nav-link">About</a></li>
+                <li><a href="../blog/blog.html" onclick="showPage('blog')" class="nav-link">Blog</a></li>
+                <li><a href="contact.html" onclick="showPage('contact')" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+<br>
+<br>
+<br>
+  <!-- FAQ Page -->
+  <main class="faq-page">
+    <section class="hero">
+      <h1>Frequently Asked Questions</h1>
+      <p>Answers to common questions about the <b>Diabetes Risk Predictor</b> tool.</p>
+    </section>
+<br>
+<br>
+    <section class="faq-section">
+      <div class="faq-card">
+        <button class="faq-question">1. What is the Diabetes Risk Predictor?</button>
+        <div class="faq-answer">
+          <p>The Diabetes Risk Predictor is a free online tool that provides general lifestyle recommendations 
+          based on your age, weight, activity level, and diet to help reduce the risk of diabetes.</p>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <button class="faq-question">2. Is this tool giving medical advice?</button>
+        <div class="faq-answer">
+          <p>No. This tool is for <b>educational purposes only</b>. It does not diagnose or treat diabetes. 
+          Always consult a healthcare professional for medical advice.</p>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <button class="faq-question">3. How accurate are the results?</button>
+        <div class="faq-answer">
+          <p>The results are based on general health guidelines and BMI calculations. 
+          They are intended as awareness information, not a medical report.</p>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <button class="faq-question">4. Do you store my personal data?</button>
+        <div class="faq-answer">
+          <p>No. The information you enter is stored locally in your browser (localStorage) and is not shared with anyone.</p>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <button class="faq-question">5. Can this tool help if I already have diabetes?</button>
+        <div class="faq-answer">
+          <p>Yes, it can provide general lifestyle suggestions for diet and exercise. 
+          However, you should always follow your doctor’s advice for proper management.</p>
+        </div>
+      </div>
+
+      <div class="faq-card">
+        <button class="faq-question">6. Is this tool free to use?</button>
+        <div class="faq-answer">
+          <p>Yes. The Diabetes Risk Predictor is completely free to use for everyone worldwide.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="../index.html" onclick="showPage('home')">Home</a></li>
+                    <li><a href="/blog/blog.html" onclick="showPage('home')">Blog</a></li>
+                    <li><a href="about.html" onclick="showPage('about')">About Us</a></li>
+                    <li><a href="contact.html" onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Health Tools</h3>
+                <ul>
+                    <li><a href="../index.html" onclick="showPage('home')">Diabetes Risk Calculator</a></li>
+                    <li><a href="../index.html">BMI Calculator</a></li>
+                    <!-- <li><a href="#">Blood Pressure Monitor</a></li> -->
+                    <!-- <li><a href="#">Heart Rate Calculator</a></li> -->
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="privacy.html" onclick="showPage('privacy')">Privacy Policy</a></li>
+                    <li><a href="disclaimer.html" onclick="showPage('disclaimer')">Disclaimer</a></li>
+                    <li><a href="terms.html" onclick="showPage('terms')">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="contact.html" onclick="showPage('contact')">Help Center</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <!-- <li><a href="#">Live Chat</a></li> -->
+                    <li><a href="mailto:hellowsupprt@gmail.com">Email Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 HealthCheck  All rights reserved. | Designed for educational purposes only.</p>
+        </div>
+    </footer>
+  <script>
+    // FAQ toggle
+document.querySelectorAll(".faq-question").forEach(button => {
+  button.addEventListener("click", () => {
+    const answer = button.nextElementSibling;
+    const isOpen = answer.style.display === "block";
+
+    // Close all other answers
+    document.querySelectorAll(".faq-answer").forEach(a => a.style.display = "none");
+
+    // Toggle current
+    answer.style.display = isOpen ? "none" : "block";
+  });
+});
+
+  </script>
+
+  
+  <script src="navBar.js"></script>
+
+</body>
+</html>
