@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthy Snacks for Diabetes Prevention | Diabetes Risk Predictor</title>
+  <meta name="description" content="Discover the best healthy snack ideas for diabetes prevention. Learn what to eat between meals to maintain stable blood sugar and boost energy.">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Navigation Styles */
+.navbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 15px 0;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.nav-logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #2c5aa0;
+  text-decoration: none;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-menu li a {
+  text-decoration: none;
+  color: #2c5aa0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.active {
+  background: #2c5aa0;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* CTA Button */
+.nav-menu .cta-btn {
+  background: #f1c40f;
+  color: #2c3e50;
+  font-weight: bold;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+.nav-menu .cta-btn:hover {
+  background: #e67e22;
+  color: #fff;
+}
+
+/* Hamburger */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+.nav-toggle span {
+  width: 25px;
+  height: 3px;
+  background: #2c5aa0;
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    width: 200px;
+    padding: 1rem;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+  }
+  .nav-menu.active {
+    display: flex;
+  }
+  .nav-toggle {
+    display: flex;
+  }
+}
+
+    footer {
+      background: var(--footer-bg, #2c3e50);
+      color: #fff;
+      padding: 1.5rem 1rem;
+      margin-top: 3rem;
+      text-align: center;
+    }
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    footer .footer-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    footer .footer-links a:hover {
+      color: #f1c40f;
+    }
+    footer p {
+      font-size: 0.85rem;
+      margin: 0;
+    }
+    header-content, h1{
+        text-align: center;
+    }
+
+
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--background);
+      transition: background 0.3s, color 0.3s;
+    }
+    .blog-post {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    .blog-post h1, .blog-post h2, .blog-post h3 {
+      font-family: 'Merriweather', serif;
+      margin-top: 1.5rem;
+      margin-bottom: 0.8rem;
+      color: var(--heading);
+    }
+    .blog-post h1 {
+      font-size: 2rem;
+      text-align: center;
+    }
+    .blog-post h2 {
+      font-size: 1.5rem;
+    }
+    .blog-post h3 {
+      font-size: 1.2rem;
+    }
+    .blog-post p, .blog-post li {
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+    .blog-post ul {
+      padding-left: 1.2rem;
+    }
+    .blog-post img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin: 1.2rem 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+    .hero-author {
+      text-align: center;
+      font-size: 0.9rem;
+      color: gray;
+      margin-bottom: 1rem;
+    }
+    .tip-box {
+      background: var(--card);
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1.5rem 0;
+      border-left: 5px solid #3aafa9;
+    }
+    /* Theme variables */
+    :root {
+      --background: #ffffff;
+      --text: #222;
+      --heading: #222;
+      --card: #f9f9f9;
+    }
+    body.dark {
+      --background: #121212;
+      --text: #e0e0e0;
+      --heading: #ffffff;
+      --card: #1e1e1e;
+    }
+    @media (max-width: 768px) {
+      .blog-post {
+        padding: 1rem;
+      }
+      .blog-post h1 {
+        font-size: 1.6rem;
+      }
+      .blog-post h2 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="../diabeticPredictor/index.html" class="nav-logo">🩺 Diabetes Risk Predictor</a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="../../diabeticPredictor/index.html" class="nav-link">Home</a></li>
+      <li><a href="../../diabeticPredictor/about.html" class="nav-link">About</a></li>
+      <li><a href="./../blog.html" class="nav-link active">Blog</a></li>
+      <li><a href="../../diabeticPredictor/contact.html" class="nav-link">Contact</a></li>
+      <!-- 🔥 Special CTA button -->
+      <li><a href="../../diabeticPredictor/index.html" class="nav-link cta-btn">Use Risk Predictor</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</nav>
+
+<br>
+<br>
+
+  <main class="blog-post">
+    <h1>Healthy Snacks for Diabetes Prevention</h1>
+    <p class="hero-author"><em>By Diabetes Risk Predictor Team • Updated February 2025</em></p>
+
+    <img src="../../images/image7.jpg" alt="Healthy Snack Ideas for Diabetes Prevention">
+
+    <h2>Why Healthy Snacking Matters</h2>
+    <p>
+      Snacking doesn’t have to be unhealthy. The right snacks can keep your blood sugar stable, reduce cravings, and give you energy throughout the day.  
+      For people trying to prevent diabetes, choosing **low glycemic index, high-fiber, and protein-rich snacks** is essential.
+    </p>
+
+    <h2>Best Snack Ideas for Diabetes Prevention</h2>
+
+    <h3>1. Nuts and Seeds</h3>
+    <p>
+      Almonds, walnuts, chia seeds, and flaxseeds are packed with healthy fats, protein, and fiber.  
+      A small handful (unsalted) makes the perfect on-the-go snack.
+    </p>
+
+    <h3>2. Greek Yogurt with Berries</h3>
+    <p>
+      Unsweetened Greek yogurt topped with blueberries or strawberries is rich in protein and antioxidants.  
+      It supports gut health while keeping blood sugar balanced.
+    </p>
+
+    <h3>3. Apple Slices with Peanut Butter</h3>
+    <p>
+      A classic combo—apples provide fiber, while peanut butter adds protein and healthy fats.  
+      Just make sure to use natural peanut butter with no added sugar.
+    </p>
+
+    <h3>4. Veggie Sticks with Hummus</h3>
+    <p>
+      Carrots, cucumbers, and bell peppers dipped in hummus make a crunchy, nutrient-dense snack that’s low in sugar but high in flavor.
+    </p>
+
+    <h3>5. Hard-Boiled Eggs</h3>
+    <p>
+      Eggs are a protein powerhouse that helps control hunger and maintain steady blood sugar.  
+      Easy to prepare and carry for quick snacking.
+    </p>
+
+    <h3>6. Whole-Grain Crackers with Cheese</h3>
+    <p>
+      Opt for whole-grain or multigrain crackers paired with a slice of cheese.  
+      The mix of fiber and protein makes this a balanced snack.
+    </p>
+
+    <h3>7. Roasted Chickpeas</h3>
+    <p>
+      Crispy roasted chickpeas are high in fiber and protein.  
+      You can season them with spices for a tasty, diabetes-friendly alternative to chips.
+    </p>
+
+    <div class="tip-box">
+      ✅ <b>Pro Tip:</b> Keep snacks portion-controlled. Even healthy snacks can spike blood sugar if eaten in excess.  
+      Aim for <b>150–200 calories per snack</b>.
+    </div>
+
+    <h2>🚫 Snacks to Avoid</h2>
+    <ul>
+      <li>Sugary drinks and sodas.</li>
+      <li>Packed chips, cookies, and fried snacks.</li>
+      <li>Pastries, cakes, and donuts.</li>
+      <li>Processed meats like sausages.</li>
+    </ul>
+
+    <h2>Final Thoughts</h2>
+    <p>
+      Snacking the right way can help prevent diabetes and support long-term health.  
+      Always choose snacks rich in fiber, protein, and healthy fats, while avoiding refined sugars and processed junk foods.  
+      Start building healthier habits today with our <a href="../../diabeticPredictor/index.html"><b>Diabetes Risk Predictor Tool</b></a> and create your personalized prevention plan.
+    </p>
+  </main>
+
+     <!-- 🌐 Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="../../diabeticPredictor/index.html">Home</a>
+      <a href="../../diabeticPredictor/about.html">About</a>
+      <a href="../blog.html">Blog</a>
+      <a href="../../diabeticPredictor/contact.html">Contact</a>
+      <a href="../../diabeticPredictor/privacy.html">Privacy Policy</a>
+      <a href="../../diabeticPredictor/terms.html">Terms</a>
+      <a href="../../diabeticPredictor/disclaimer.html">Disclaimer</a>
+    </div>
+    <p>&copy; 2025 Diabetes Risk Predictor. All rights reserved.</p>
+  </footer>
+
+  <script src="../../diabeticPredictor/navBar.js"></script>
+</body>
+</html>

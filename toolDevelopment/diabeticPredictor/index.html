@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Risk Predictor - Health Assessment Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo" onclick="showPage('home')">🩺 Diabetes Risk Predictor</a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" onclick="showPage('home')" class="nav-link active">Home</a></li>
+                <li><a href="about.html" onclick="showPage('about')" class="nav-link">About</a></li>
+                <li><a href="../blog/blog.html" onclick="showPage('blog')" class="nav-link">Blog</a></li>
+                <li><a href="contact.html" onclick="showPage('contact')" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- Top Ad Space -->
+        <!-- <div class="ad-space top">
+            📱 Advertisement Space - Top Banner (728x90)<br>
+            <small>Google AdSense ads will appear here</small>
+        </div> -->
+
+        <!-- Left Ad Space
+        <div class="ad-space left">
+            📱 Left Sidebar Ad<br>
+            (160x600)<br>
+            <small>AdSense Skyscraper</small>
+        </div> -->
+
+        <!-- Main Content -->
+        <div class="content-area">
+            <!-- Home Page (Diabetes Tool) -->
+            <div id="homePage" class="page active">
+                <div class="container">
+                    <div class="header">
+                        <h1>🩺 Diabetes Risk Predictor</h1>
+                        <p>Assess your risk of developing Type 2 diabetes</p>
+                    </div>
+
+                    <div class="form-container" id="formContainer">
+                        <form id="diabetesForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="age">Age</label>
+                                    <input type="number" id="age" name="age" min="18" max="100" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gender">Gender</label>
+                                    <select id="gender" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="height">Height (cm)</label>
+                                    <input type="number" placeholder="eg: 165" id="height" name="height" min="100" max="250" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="weight">Weight (kg)</label>
+                                    <input type="number" placeholder="eg: 50" id="weight" name="weight" min="30" max="300" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="familyHistory">Family History of Diabetes</label>
+                                <select id="familyHistory" name="familyHistory" required>
+                                    <option value="">Select Option</option>
+                                    <option value="none">No family history</option>
+                                    <option value="distant">Distant relatives</option>
+                                    <option value="close">Close relatives (parents, siblings)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="physicalActivity">Physical Activity Level</label>
+                                    <select id="physicalActivity" name="physicalActivity" required>
+                                        <option value="">Select Level</option>
+                                        <option value="sedentary">Sedentary (little/no exercise)</option>
+                                        <option value="light">Light (1-3 days/week)</option>
+                                        <option value="moderate">Moderate (3-5 days/week)</option>
+                                        <option value="active">Very Active (6-7 days/week)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="smoking">Smoking Status</label>
+                                    <select id="smoking" name="smoking" required>
+                                        <option value="">Select Status</option>
+                                        <option value="never">Never smoked</option>
+                                        <option value="former">Former smoker</option>
+                                        <option value="current">Current smoker</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="diet">Diet Quality</label>
+                                <select id="diet" name="diet" required>
+                                    <option value="">Select Diet Quality</option>
+                                    <option value="poor">Poor (high sugar, processed foods)</option>
+                                    <option value="average">Average (mixed diet)</option>
+                                    <option value="good">Good (balanced, whole foods)</option>
+                                    <option value="excellent">Excellent (very healthy, low sugar)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bloodPressure">Blood Pressure Status</label>
+                                    <select id="bloodPressure" name="bloodPressure" required>
+                                        <option value="">Select Status</option>
+                                        <option value="normal">Normal (< 120/80)</option>
+                                        <option value="elevated">Elevated (120-129/80)</option>
+                                        <option value="high">High (≥ 130/80)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="stress">Stress Level</label>
+                                    <select id="stress" name="stress" required>
+                                        <option value="">Select Level</option>
+                                        <option value="low">Low</option>
+                                        <option value="moderate">Moderate</option>
+                                        <option value="high">High</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn">Calculate Diabetes Risk</button>
+                        </form>
+                    </div>
+
+                    <div class="loading-container" id="loadingContainer">
+                        <div class="analyzing-text">Analyzing Your Health Data...</div>
+                        
+                        <div class="countdown-circle" id="countdownCircle">
+                            <div class="countdown-inner">
+                                <div class="countdown-number" id="countdownNumber">60</div>
+                                <div class="countdown-label">seconds</div>
+                            </div>
+                        </div>
+
+                        <ul class="progress-steps" id="progressSteps">
+                            <li>Processing personal information</li>
+                            <li>Calculating BMI and health metrics</li>
+                            <li>Analyzing family history data</li>
+                            <li>Evaluating lifestyle factors</li>
+                            <li>Assessing cardiovascular risk</li>
+                            <li>Computing diabetes probability</li>
+                            <li>Generating personalized recommendations</li>
+                            <li>Preparing your detailed report</li>
+                        </ul>
+
+                        <div class="loading-stats">
+                            <div class="stat-item">
+                                <div class="stat-number" id="dataPoints">0</div>
+                                <div class="stat-label">Data Points</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="accuracy">0%</div>
+                                <div class="stat-label">Accuracy</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="factors">0</div>
+                                <div class="stat-label">Risk Factors</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number" id="recommendations">0</div>
+                                <div class="stat-label">Recommendations</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="results-container" id="resultsContainer">
+                        <div class="risk-card" id="riskCard">
+                            <div class="risk-score" id="riskScore">0%</div>
+                            <div class="risk-level" id="riskLevel">Risk Level</div>
+                            <p id="riskDescription">Your diabetes risk assessment</p>
+                        </div>
+
+                        <div class="recommendations" id="recommendations">
+                            <h3>Personalized Recommendations</h3>
+                            <ul id="recommendationsList"></ul>
+                        </div>
+
+                        <div class="share-buttons">
+                            <button class="share-btn share-whatsapp" onclick="shareWhatsApp()">📱 Share on WhatsApp</button>
+                            <button class="share-btn share-twitter" onclick="shareTwitter()">🐦 Share on Twitter</button>
+                            <button class="share-btn share-facebook" onclick="shareFacebook()">📘 Share on Facebook</button>
+                            <button class="share-btn share-copy" onclick="copyToClipboard()">📋 Copy Results</button>
+                        </div>
+
+                        <button class="btn back-btn" onclick="showForm()">Take Test Again</button>
+
+                        <div class="disclaimer">
+                            <strong>Medical Disclaimer:</strong> This tool provides an estimate based on risk factors and should not replace professional medical advice. Please consult with a healthcare provider for accurate diagnosis and personalized recommendations.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Page -->
+            <div id="aboutPage" class="page-content">
+                <h1>About HealthCheck Pro</h1>
+                <p>Content for the About page will be added here.</p>
+                <p>This section will contain information about our mission, team, and the science behind our health assessment tools.</p>
+            </div>
+
+            <!-- Contact Page -->
+            <div id="contactPage" class="page-content">
+                <h1>Contact Us</h1>
+                <p>Content for the Contact page will be added here.</p>
+                <p>This section will include contact forms, office locations, and customer support information.</p>
+            </div>
+
+            <!-- Privacy Policy Page -->
+            <div id="privacyPage" class="page-content">
+                <h1>Privacy Policy</h1>
+                <p>Content for the Privacy Policy will be added here.</p>
+                <p>This section will detail how we collect, use, and protect user data.</p>
+            </div>
+
+            <!-- Disclaimer Page -->
+            <div id="disclaimerPage" class="page-content">
+                <h1>Medical Disclaimer</h1>
+                <p>Content for the Medical Disclaimer will be added here.</p>
+                <p>This section will contain important medical disclaimers and limitations of our tools.</p>
+            </div>
+
+            <!-- Terms & Conditions Page -->
+            <div id="termsPage" class="page-content">
+                <h1>Terms & Conditions</h1>
+                <p>Content for the Terms & Conditions will be added here.</p>
+                <p>This section will outline the terms of service and user agreements.</p>
+            </div>
+        </div>
+
+        <!-- Right Ad Space -->
+        <!-- <div class="ad-space right">
+            📱 Right Sidebar Ad<br>
+            (160x600)<br>
+            <small>AdSense Skyscraper</small>
+        </div> -->
+
+        <!-- Bottom Ad Space -->
+        <!-- <div class="ad-space bottom">
+            📱 Advertisement Space - Bottom Banner (728x90)<br>
+            <small>Google AdSense ads will appear here</small>
+        </div> -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="/diabeticPredictor/" onclick="showPage('home')">Home</a></li>
+                    <li><a href="/blog/blog.html" onclick="showPage('home')">Blog</a></li>
+                    <li><a href="about.html" onclick="showPage('about')">About Us</a></li>
+                    <li><a href="contact.html" onclick="showPage('contact')">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Health Tools</h3>
+                <ul>
+                    <li><a href="index.html" onclick="showPage('home')">Diabetes Risk Calculator</a></li>
+                    <li><a href="#">BMI Calculator</a></li>
+                    <!-- <li><a href="#">Blood Pressure Monitor</a></li> -->
+                    <!-- <li><a href="#">Heart Rate Calculator</a></li> -->
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="privacy.html" onclick="showPage('privacy')">Privacy Policy</a></li>
+                    <li><a href="disclaimer.html" onclick="showPage('disclaimer')">Disclaimer</a></li>
+                    <li><a href="terms.html" onclick="showPage('terms')">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="contact.html" onclick="showPage('contact')">Help Center</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <!-- <li><a href="#">Live Chat</a></li> -->
+                    <li><a href="mailto:hellowsupprt@gmail.com">Email Support</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 HealthCheck  All rights reserved. | Designed for educational purposes only.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentResults = {};
+        let countdownInterval;
+        let progressInterval;
+
+        // Navigation functionality
+        document.getElementById('navToggle').addEventListener('click', function() {
+            const navMenu = document.getElementById('navMenu');
+            const navToggle = document.getElementById('navToggle');
+            navMenu.classList.toggle('active');
+            navToggle.classList.toggle('active');
+        });
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page, .page-content');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show selected page
+            let targetPage;
+            switch(pageId) {
+                case 'home':
+                    targetPage = document.getElementById('homePage');
+                    break;
+                case 'about':
+                    targetPage = document.getElementById('aboutPage');
+                    break;
+                case 'contact':
+                    targetPage = document.getElementById('contactPage');
+                    break;
+                case 'privacy':
+                    targetPage = document.getElementById('privacyPage');
+                    break;
+                case 'disclaimer':
+                    targetPage = document.getElementById('disclaimerPage');
+                    break;
+                case 'terms':
+                    targetPage = document.getElementById('termsPage');
+                    break;
+            }
+
+            if (targetPage) {
+                targetPage.classList.add('active');
+            }
+
+            // Update navigation active state
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            
+            // Close mobile menu
+            const navMenu = document.getElementById('navMenu');
+            const navToggle = document.getElementById('navToggle');
+            navMenu.classList.remove('active');
+            navToggle.classList.remove('active');
+
+            // Scroll to top
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Diabetes form functionality
+        document.getElementById('diabetesForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            startAnalysis();
+        });
+
+        function startAnalysis() {
+            // Hide form and show loading
+            document.getElementById('formContainer').style.display = 'none';
+            document.getElementById('loadingContainer').style.display = 'block';
+            
+            // Start countdown timer
+            startCountdown();
+            
+            // Start progress animation
+            startProgressAnimation();
+            
+            // Calculate risk after countdown completes
+            setTimeout(() => {
+                calculateRisk();
+            }, 60000);
+        }
+
+        function startCountdown() {
+            let timeLeft = 60;
+            const countdownNumber = document.getElementById('countdownNumber');
+            const countdownCircle = document.getElementById('countdownCircle');
+            
+            countdownInterval = setInterval(() => {
+                timeLeft--;
+                countdownNumber.textContent = timeLeft;
+                
+                // Update circular progress
+                const percentage = ((60 - timeLeft) / 60) * 360;
+                countdownCircle.style.background = `conic-gradient(from 0deg, #2c5aa0 ${percentage}deg, #e2e8f0 ${percentage}deg)`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                }
+            }, 1000);
+        }
+
+        function startProgressAnimation() {
+            const steps = document.querySelectorAll('#progressSteps li');
+            const dataPoints = document.getElementById('dataPoints');
+            const accuracy = document.getElementById('accuracy');
+            const factors = document.getElementById('factors');
+            const recommendations = document.getElementById('recommendations');
+            
+            let currentStep = 0;
+            let dataCount = 0;
+            let accuracyCount = 0;
+            let factorCount = 0;
+            let recCount = 0;
+            
+            progressInterval = setInterval(() => {
+                // Activate current step
+                if (currentStep < steps.length) {
+                    steps.forEach(step => step.classList.remove('active'));
+                    steps[currentStep].classList.add('active');
+                    currentStep++;
+                }
+                
+                // Animate counters
+                if (dataCount < 47) {
+                    dataCount += Math.floor(Math.random() * 3) + 1;
+                    dataPoints.textContent = Math.min(dataCount, 47);
+                }
+                
+                if (accuracyCount < 94) {
+                    accuracyCount += Math.floor(Math.random() * 2) + 1;
+                    accuracy.textContent = Math.min(accuracyCount, 94) + '%';
+                }
+                
+                if (factorCount < 12) {
+                    factorCount += Math.floor(Math.random() * 1) + 1;
+                    factors.textContent = Math.min(factorCount, 12);
+                }
+                
+                if (recCount < 8) {
+                    recCount += Math.floor(Math.random() * 1) + 1;
+                    recommendations.textContent = Math.min(recCount, 8);
+                }
+            }, 800);
+            
+            // Clear intervals after countdown
+            setTimeout(() => {
+                clearInterval(progressInterval);
+            }, 60000);
+        }
+
+        function calculateRisk() {
+            const formData = new FormData(document.getElementById('diabetesForm'));
+            const data = Object.fromEntries(formData);
+            
+            // Calculate BMI
+            const height = parseFloat(data.height) / 100;
+            const weight = parseFloat(data.weight);
+            const bmi = weight / (height * height);
+            
+            let riskScore = 0;
+            
+            // Age factor (0-25 points)
+            const age = parseInt(data.age);
+            if (age >= 65) riskScore += 25;
+            else if (age >= 55) riskScore += 20;
+            else if (age >= 45) riskScore += 15;
+            else if (age >= 35) riskScore += 10;
+            else riskScore += 5;
+            
+            // BMI factor (0-20 points)
+            if (bmi >= 35) riskScore += 20;
+            else if (bmi >= 30) riskScore += 15;
+            else if (bmi >= 27) riskScore += 10;
+            else if (bmi >= 25) riskScore += 7;
+            else riskScore += 2;
+            
+            // Family history (0-15 points)
+            if (data.familyHistory === 'close') riskScore += 15;
+            else if (data.familyHistory === 'distant') riskScore += 8;
+            
+            // Physical activity (0-10 points)
+            if (data.physicalActivity === 'sedentary') riskScore += 10;
+            else if (data.physicalActivity === 'light') riskScore += 7;
+            else if (data.physicalActivity === 'moderate') riskScore += 3;
+            
+            // Diet (0-10 points)
+            if (data.diet === 'poor') riskScore += 10;
+            else if (data.diet === 'average') riskScore += 6;
+            else if (data.diet === 'good') riskScore += 3;
+            
+            // Blood pressure (0-8 points)
+            if (data.bloodPressure === 'high') riskScore += 8;
+            else if (data.bloodPressure === 'elevated') riskScore += 5;
+            
+            // Smoking (0-7 points)
+            if (data.smoking === 'current') riskScore += 7;
+            else if (data.smoking === 'former') riskScore += 4;
+            
+            // Stress (0-5 points)
+            if (data.stress === 'high') riskScore += 5;
+            else if (data.stress === 'moderate') riskScore += 3;
+            
+            // Convert to percentage (max possible score is 100)
+            const riskPercentage = Math.min(riskScore, 95);
+            
+            currentResults = {
+                score: riskPercentage,
+                bmi: bmi.toFixed(1),
+                age: age,
+                data: data
+            };
+            
+            displayResults(riskPercentage, data, bmi);
+        }
+
+        function displayResults(riskPercentage, data, bmi) {
+            document.getElementById('loadingContainer').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'block';
+            
+            const riskCard = document.getElementById('riskCard');
+            const riskScore = document.getElementById('riskScore');
+            const riskLevel = document.getElementById('riskLevel');
+            const riskDescription = document.getElementById('riskDescription');
+            
+            riskScore.textContent = riskPercentage + '%';
+            
+            let level, description, cardClass;
+            
+            if (riskPercentage < 30) {
+                level = 'Low Risk';
+                description = 'Your current lifestyle choices put you at low risk for diabetes. Keep up the good work!';
+                cardClass = 'risk-low';
+            } else if (riskPercentage < 60) {
+                level = 'Moderate Risk';
+                description = 'You have some risk factors that could lead to diabetes. Consider making lifestyle changes.';
+                cardClass = 'risk-moderate';
+            } else {
+                level = 'High Risk';
+                description = 'You have multiple risk factors. Consult with a healthcare provider for personalized advice.';
+                cardClass = 'risk-high';
+            }
+            
+            riskLevel.textContent = level;
+            riskDescription.textContent = description;
+            riskCard.className = 'risk-card ' + cardClass;
+            
+            generateRecommendations(riskPercentage, data, bmi);
+        }
+
+        function generateRecommendations(riskPercentage, data, bmi) {
+            const recommendationsList = document.getElementById('recommendationsList');
+            const recommendations = [];
+            
+            if (bmi >= 25) {
+                recommendations.push('Achieve and maintain a healthy weight (BMI 18.5-24.9)');
+            }
+            
+            if (data.physicalActivity === 'sedentary' || data.physicalActivity === 'light') {
+                recommendations.push('Increase physical activity to at least 150 minutes of moderate exercise per week');
+            }
+            
+            if (data.diet === 'poor' || data.diet === 'average') {
+                recommendations.push('Follow a balanced diet rich in vegetables, whole grains, and lean proteins');
+                recommendations.push('Limit sugar-sweetened beverages and processed foods');
+            }
+            
+            if (data.smoking === 'current') {
+                recommendations.push('Quit smoking - smoking increases diabetes risk significantly');
+            }
+            
+            if (data.bloodPressure === 'elevated' || data.bloodPressure === 'high') {
+                recommendations.push('Monitor and manage blood pressure through diet and exercise');
+            }
+            
+            if (data.stress === 'high') {
+                recommendations.push('Practice stress management techniques like meditation or yoga');
+            }
+            
+            recommendations.push('Regular health check-ups and blood glucose monitoring');
+            recommendations.push('Maintain adequate sleep (7-9 hours per night)');
+            
+            if (riskPercentage >= 60) {
+                recommendations.push('Consider consulting with a diabetes specialist or endocrinologist');
+            }
+            
+            recommendationsList.innerHTML = recommendations.map(rec => `<li>${rec}</li>`).join('');
+        }
+
+        function shareWhatsApp() {
+            const message = `I just checked my diabetes risk using HealthCheck Pro. My risk level is ${currentResults.score}%. Check your risk too!`;
+            const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function shareTwitter() {
+            const message = `I just assessed my diabetes risk - ${currentResults.score}% risk level. Take control of your health and check yours too! #DiabetesAwareness #HealthCheck`;
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function shareFacebook() {
+            const message = `I just used HealthCheck Pro's diabetes risk predictor and learned about my health status. It's important to know your risk factors!`;
+            const url = `https://www.facebook.com/sharer/sharer.php?quote=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function copyToClipboard() {
+            const resultText = `Diabetes Risk Assessment Results:
+Risk Level: ${currentResults.score}%
+BMI: ${currentResults.bmi}
+Age: ${currentResults.age}
+
+This assessment is for educational purposes only. Please consult with a healthcare provider for professional medical advice.`;
+            
+            navigator.clipboard.writeText(resultText).then(() => {
+                alert('Results copied to clipboard!');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = resultText;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Results copied to clipboard!');
+            });
+        }
+
+        function showForm() {
+            document.getElementById('formContainer').style.display = 'block';
+            document.getElementById('resultsContainer').style.display = 'none';
+            document.getElementById('loadingContainer').style.display = 'none';
+            document.getElementById('diabetesForm').reset();
+            
+            // Clear any running intervals
+            if (countdownInterval) clearInterval(countdownInterval);
+            if (progressInterval) clearInterval(progressInterval);
+            
+            // Reset countdown display
+            document.getElementById('countdownNumber').textContent = '60';
+            document.getElementById('countdownCircle').style.background = 'conic-gradient(from 0deg, #2c5aa0 0deg, #e2e8f0 0deg)';
+            
+            // Reset progress steps
+            document.querySelectorAll('#progressSteps li').forEach(step => step.classList.remove('active'));
+            
+            // Reset counters
+            document.getElementById('dataPoints').textContent = '0';
+            document.getElementById('accuracy').textContent = '0%';
+            document.getElementById('factors').textContent = '0';
+            document.getElementById('recommendations').textContent = '0';
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+</body>
+</html>

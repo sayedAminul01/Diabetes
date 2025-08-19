@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Prevent Diabetes: A Guide with Risk Calculator</title>
+  <meta name="description" content="Learn how to prevent diabetes naturally with lifestyle tips, diet, and exercise. Try our free Diabetes Risk Predictor tool to check your risk today.">
+  <link rel="stylesheet" href="../../diabeticPredictor/style.css">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+/* Navigation Styles */
+.navbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 15px 0;
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.nav-logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #2c5aa0;
+  text-decoration: none;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-menu li a {
+  text-decoration: none;
+  color: #2c5aa0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+
+.nav-menu li a:hover,
+.nav-menu li a.active {
+  background: #2c5aa0;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* CTA Button */
+.nav-menu .cta-btn {
+  background: #f1c40f;
+  color: #2c3e50;
+  font-weight: bold;
+  padding: 10px 15px;
+  border-radius: 8px;
+}
+.nav-menu .cta-btn:hover {
+  background: #e67e22;
+  color: #fff;
+}
+
+/* Hamburger */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+.nav-toggle span {
+  width: 25px;
+  height: 3px;
+  background: #2c5aa0;
+  margin: 3px 0;
+  transition: 0.3s;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+    flex-direction: column;
+    background: #fff;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    width: 200px;
+    padding: 1rem;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+  }
+  .nav-menu.active {
+    display: flex;
+  }
+  .nav-toggle {
+    display: flex;
+  }
+}
+
+    footer {
+      background: var(--footer-bg, #2c3e50);
+      color: #fff;
+      padding: 1.5rem 1rem;
+      margin-top: 3rem;
+      text-align: center;
+    }
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    footer .footer-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+    }
+    footer .footer-links a:hover {
+      color: #f1c40f;
+    }
+    footer p {
+      font-size: 0.85rem;
+      margin: 0;
+    }
+    header-content, h1{
+        text-align: center;
+    }
+
+
+    /* Blog specific styling */
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--background);
+      transition: background 0.3s, color 0.3s;
+    }
+    .blog-post {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    .blog-post h1, .blog-post h2 {
+      font-family: 'Merriweather', serif;
+      margin-top: 1.5rem;
+      margin-bottom: 0.8rem;
+    }
+    .blog-post h1 {
+      font-size: 2rem;
+      text-align: center;
+      color: var(--heading);
+    }
+    .blog-post h2 {
+      font-size: 1.5rem;
+      color: var(--heading);
+    }
+    .blog-post p, .blog-post li {
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+    .blog-post ul {
+      padding-left: 1.2rem;
+    }
+    .blog-post img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin: 1.2rem 0;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+    .hero-author {
+      text-align: center;
+      font-size: 0.9rem;
+      color: gray;
+      margin-bottom: 1rem;
+    }
+    .tip-box {
+      background: var(--card);
+      padding: 1rem;
+      border-radius: 8px;
+      margin: 1.5rem 0;
+      border-left: 5px solid #3aafa9;
+    }
+
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .blog-post {
+        padding: 1rem;
+      }
+      .blog-post h1 {
+        font-size: 1.6rem;
+      }
+      .blog-post h2 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="../diabeticPredictor/index.html" class="nav-logo">🩺 Diabetes Risk Predictor</a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="../../diabeticPredictor/index.html" class="nav-link">Home</a></li>
+      <li><a href="../../diabeticPredictor/about.html" class="nav-link">About</a></li>
+      <li><a href="./../blog.html" class="nav-link active">Blog</a></li>
+      <li><a href="../../diabeticPredictor/contact.html" class="nav-link">Contact</a></li>
+      <!-- 🔥 Special CTA button -->
+      <li><a href="../../diabeticPredictor/index.html" class="nav-link cta-btn">Use Risk Predictor</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</nav>
+
+<br>
+<br>
+  <!-- Blog Content -->
+  <main class="blog-post">
+    <h1>How to Prevent Diabetes: A Complete Guide with Risk Calculator</h1>
+    <p class="hero-author"><em>By Diabetes Risk Predictor Team • Updated January 2025</em></p>
+
+    <img src="../../images/image1.jpg" alt="Diabetes Prevention Guide">
+
+    <h2>🌟 Why Diabetes Prevention Matters</h2>
+    <p>
+      Diabetes is one of the fastest-growing health concerns worldwide. Millions of people are diagnosed every year, 
+      and many more remain undiagnosed. The good news? <b>Type 2 diabetes can often be prevented</b> or delayed 
+      through healthy lifestyle changes. That’s why we built the <a href="../../diabeticPredictor/index.html"><b>Diabetes Risk Predictor</b></a> – 
+      a free online tool to help you check your risk and take control of your health today.
+    </p>
+
+    <h2>🩺 What Increases Your Risk of Diabetes?</h2>
+    <ul>
+      <li>Being overweight or obese (especially with belly fat).</li>
+      <li>Family history of diabetes.</li>
+      <li>Lack of physical activity.</li>
+      <li>Unhealthy diet high in sugar and processed foods.</li>
+      <li>Age above 35 (but it can happen earlier too).</li>
+      <li>High blood pressure or high cholesterol.</li>
+    </ul>
+
+    <div class="tip-box">
+      ✅ <b>Tip:</b> You can calculate your <b>BMI</b> instantly with our tool to see if your weight is healthy for your height.
+    </div>
+
+    <h2>📊 Check Your Risk with Our Free Calculator</h2>
+    <p>
+      Not sure where you stand? Use our <a href="../../diabeticPredictor/index.html"><b>Diabetes Risk Predictor Tool</b></a> to quickly calculate 
+      your <b>BMI, lifestyle category, and personalized tips</b>. It’s 100% free, works on mobile and desktop, and 
+      helps you understand how to live diabetes-free.
+    </p>
+
+    <h2>🥗 Best Diet Tips to Stay Diabetes-Free</h2>
+    <ul>
+      <li>Eat more whole grains, legumes, and fresh vegetables.</li>
+      <li>Choose lean protein (chicken, fish, beans, tofu).</li>
+      <li>Limit sugary drinks and refined carbs.</li>
+      <li>Include healthy fats (olive oil, nuts, seeds, avocado).</li>
+      <li>Stay hydrated – drink enough water daily.</li>
+    </ul>
+
+    <h2>🏃 Exercise & Lifestyle Habits</h2>
+    <p>
+      Regular physical activity improves insulin sensitivity and lowers blood sugar. 
+      Aim for:
+    </p>
+    <ul>
+      <li>30 minutes of brisk walking, 5 days a week.</li>
+      <li>Strength training (push-ups, squats, weights) twice a week.</li>
+      <li>Reduce screen time and take active breaks.</li>
+      <li>Manage stress with meditation, yoga, or deep breathing.</li>
+    </ul>
+
+    <h2>⚠️ Early Warning Signs of Diabetes</h2>
+    <ul>
+      <li>Frequent urination</li>
+      <li>Excessive thirst and hunger</li>
+      <li>Unexplained weight loss</li>
+      <li>Fatigue and blurred vision</li>
+      <li>Slow-healing wounds</li>
+    </ul>
+
+    <h2>💡 Final Thoughts</h2>
+    <p>
+      Prevention is always better than cure. By making small, consistent changes in your 
+      <b>diet, exercise, and lifestyle</b>, you can significantly reduce your risk of diabetes. 
+      Start today by checking your health status with our <a href="../../diabeticPredictor/index.html"><b>Diabetes Risk Predictor Tool</b></a> 
+      and follow the personalized tips for a healthier future.
+    </p>
+  </main>
+
+  <!-- 🌐 Footer -->
+  <footer>
+    <div class="footer-links">
+      <a href="../../diabeticPredictor/index.html">Home</a>
+      <a href="../../diabeticPredictor/about.html">About</a>
+      <a href="../../diabeticPredictor/contact.html">Contact</a>
+      <a href="../../diabeticPredictor/privacy.html">Privacy Policy</a>
+      <a href="../../diabeticPredictor/terms.html">Terms</a>
+      <a href="../../diabeticPredictor/disclaimer.html">Disclaimer</a>
+    </div>
+    <p>&copy; 2025 Diabetes Risk Predictor. All rights reserved.</p>
+  </footer>
+
+  <script src="blog.js"></script>
+<script>
+  const navToggle = document.getElementById("navToggle");
+  const navMenu = document.getElementById("navMenu");
+
+  navToggle.addEventListener("click", () => {
+    navMenu.classList.toggle("active");
+  });
+</script>
+
+
+</body>
+</html>
